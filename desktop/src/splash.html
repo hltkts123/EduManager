@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'none';" />
+  <title>EduManager</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1b2533 0%, #101419 70%);
+      color: #edf2f7;
+      font-family: "Segoe UI", Arial, sans-serif;
+      user-select: none;
+    }
+    .box {
+      width: 100%;
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .logo {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #9fb0c3;
+    }
+    .spinner {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto;
+      border: 3px solid rgba(74, 143, 232, 0.25);
+      border-top-color: #4a8fe8;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="logo">E</div>
+    <h1>EduManager</h1>
+    <p role="status" aria-live="polite">Đang khởi động máy chủ dữ liệu EduManager...</p>
+    <div class="spinner" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

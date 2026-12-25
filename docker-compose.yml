@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: edumanager-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-edumanager}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env before starting Docker}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-edumanager}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: edumanager-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: edumanager-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env before starting Docker}@postgres:5432/${POSTGRES_DB:-edumanager}"
+      SECRET_KEY: "${SECRET_KEY:?Set SECRET_KEY in .env before starting Docker}"
+      BOOTSTRAP_TOKEN: ${BOOTSTRAP_TOKEN:-}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-120}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-30}
+      AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-edumanager_refresh}
+      AUTH_COOKIE_PATH: ${AUTH_COOKIE_PATH:-/}
+      AUTH_COOKIE_SAMESITE: ${AUTH_COOKIE_SAMESITE:-lax}
+      # Set AUTH_COOKIE_SECURE=true behind an HTTPS TLS reverse proxy; keep false for plain HTTP LAN Nginx
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+      REDIS_URL: redis://redis:6379/0
+      RATE_LIMIT_REDIS_PREFIX: ${RATE_LIMIT_REDIS_PREFIX:-edumanager:rate-limit}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:80,http://localhost:5173}
+      CORS_ALLOW_HEADERS: ${CORS_ALLOW_HEADERS:-Authorization,Content-Type,Accept,Origin,X-Requested-With,X-Request-ID,X-EduManager-Bootstrap-Token}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+      MICROSOFT_TENANT_ID: ${MICROSOFT_TENANT_ID:-common}
+      MICROSOFT_REDIRECT_URI: ${MICROSOFT_REDIRECT_URI:-http://localhost/api/outlook/connect/callback}
+      ENCRYPTION_KEY: "${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env before starting Docker}"
+      ZALO_ENABLED: ${ZALO_ENABLED:-false}
+      ZALO_API_BASE_URL: ${ZALO_API_BASE_URL:-}
+      ZALO_ACCESS_TOKEN: ${ZALO_ACCESS_TOKEN:-}
+      ZALO_TEMPLATE_ID: ${ZALO_TEMPLATE_ID:-}
+      ZALO_TEMPLATE_TAG: ${ZALO_TEMPLATE_TAG:-}
+      ZALO_REQUEST_TIMEOUT_SECONDS: ${ZALO_REQUEST_TIMEOUT_SECONDS:-15}
+      BACKUP_DIRECTORY: /app/backups
+      EDUMANAGER_AUTO_BACKUP_DIR: /app/backups
+      BACKUP_OFFSITE_DIRECTORY: ${BACKUP_OFFSITE_DIRECTORY:-}
+      BACKUP_ENCRYPTION_KEY: ${BACKUP_ENCRYPTION_KEY:-}
+      LOCAL_BACKUP_ENCRYPTION: ${LOCAL_BACKUP_ENCRYPTION:-true}
+      AUTO_BACKUP_INTERVAL_HOURS: ${AUTO_BACKUP_INTERVAL_HOURS:-24}
+      AUTO_BACKUP_RETENTION_COUNT: ${AUTO_BACKUP_RETENTION_COUNT:-30}
+      AUTO_BACKUP_RETENTION_DAYS: ${AUTO_BACKUP_RETENTION_DAYS:-90}
+      AUTO_BACKUP_MIN_FREE_SPACE_BYTES: ${AUTO_BACKUP_MIN_FREE_SPACE_BYTES:-52428800}
+      BACKUP_STALE_AFTER_HOURS: ${BACKUP_STALE_AFTER_HOURS:-48}
+    volumes:
+      - ./backend/backups:/app/backups
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: edumanager-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

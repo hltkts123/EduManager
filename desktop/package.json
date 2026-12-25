@@ -1,0 +1,74 @@
+{
+  "name": "edumanager-desktop",
+  "productName": "EduManager",
+  "version": "2.0.0",
+  "author": "EduManager",
+  "description": "Phần mềm quản lý trung tâm và lớp gia sư EduManager cho Windows",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/windows/Start-EduManager-Desktop.ps1",
+    "check": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/windows/Test-EduManager-Desktop.ps1",
+    "test": "node --test tests/*.test.cjs",
+    "build:frontend": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$env:VITE_APP_VERSION='2.0.0'; $env:VITE_DESKTOP='true'; npm --prefix ../frontend run build\"",
+    "build:backend": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/windows/Build-EduManager-Backend.ps1",
+    "dist:win": "powershell -NoProfile -Command \"if (Test-Path release) { Remove-Item -Recurse -Force release }\" && npm run build:frontend && npm run build:backend && electron-builder --win nsis --publish never && npm run release:metadata && npm run verify:release",
+    "release:metadata": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/windows/Write-EduManagerReleaseMetadata.ps1 -ReleaseDirectory release",
+    "verify:release": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/windows/Verify-EduManager-Release.ps1 -ReleaseDirectory release"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^44.7.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "vn.edumanager.desktop",
+    "asar": true,
+    "electronLanguages": ["vi", "en-US"],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "frontend"
+      },
+      {
+        "from": "../backend/dist/EduManagerBackend",
+        "to": "backend"
+      },
+      {
+        "from": "update-config.example.json",
+        "to": "update-config.example.json"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "EduManager-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "EduManager",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    }
+  }
+}

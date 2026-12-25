@@ -1,0 +1,9 @@
+# Runtime dependencies
+-r requirements.txt
+
+# Test and QA tooling
+pytest>=8.0,<10.0
+# Starlette's TestClient uses the maintained httpx2 compatibility package.
+httpx2>=2.0,<3.0
+# Starlette 1.6 still references an anyio alias removed after this line.
+anyio>=4.0,<4.15

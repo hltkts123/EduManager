@@ -1,0 +1,64 @@
+# Node & Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Python & Backend
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+backend/venv/
+backend/.venv/
+venv/
+ENV/
+env/
+backend/edumanager.db
+backend/edumanager.db*
+*.db
+*.db.*
+*.db-shm
+*.db-wal
+backups/
+backend/backups/*.sqlite
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.log
+backend/uvicorn.*.log
+
+# Local secrets (keep example files tracked)
+.env
+**/.env
+
+# Temp files / Agent Scratch
+*.tmp
+debug*.py
+check*.py
+fix_*.py
+rm_*.py
+only*.py
+test_dirty.py
+scripts/.qa_db_state.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+frontend/test-results/
+frontend/playwright-report/
+
+# Runtime & Launcher
+.runtime/
+*.pid
+
+# Windows packaging outputs
+/build/
+/dist/
+backend/build/
+backend/dist/
+/EduManagerBackend.spec
+desktop/release/

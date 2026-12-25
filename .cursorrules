@@ -1,0 +1,12 @@
+# AI Agent Instructions for EduManager v2.0
+
+SESSION START:
+
+1. Always read `docs/PROJECT.md` and `docs/CURRENT_STATE.md`.
+2. Determine your current task.
+3. Read additional documentation ONLY when relevant to the task (e.g., `docs/ARCHITECTURE.md` for architecture changes, `docs/DATABASE.md` for data modeling).
+4. Identify relevant files using targeted search. DO NOT scan the entire repository.
+5. Read relevant source code.
+6. Implement changes.
+7. Verify changes (type-check, lint, test).
+8. Update `docs/CURRENT_STATE.md` with any new milestones or notes.

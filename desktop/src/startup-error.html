@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self';" />
+  <title>EduManager không thể khởi động</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #101419;
+      color: #edf2f7;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .card {
+      width: min(580px, calc(100% - 48px));
+      padding: 32px;
+      border: 1px solid #35414c;
+      border-radius: 18px;
+      background: #202a34;
+      box-shadow: 0 18px 45px #0006;
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #4c0519;
+      color: #fda4af;
+      font-size: 25px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 18px 0 8px;
+      font-size: 22px;
+    }
+    p {
+      color: #cbd4db;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .details {
+      margin: 18px 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #151a20;
+      color: #fda4af;
+      font: 13px Consolas, monospace;
+      word-break: break-word;
+      white-space: pre-wrap;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      background: #4a8fe8;
+      color: #fff;
+      padding: 11px 16px;
+      font: 600 13px "Segoe UI", Arial, sans-serif;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #2c3947;
+      border: 1px solid #425468;
+      color: #e2e8f0;
+    }
+    button:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon" aria-hidden="true">!</div>
+    <h1>EduManager chưa thể khởi động</h1>
+    <p>Máy chủ dữ liệu chưa sẵn sàng. Bạn có thể thử khởi động lại, mở thư mục nhật ký hoặc sao chép chi tiết lỗi để gửi hỗ trợ kỹ thuật.</p>
+    <div id="error-details" class="details" role="alert">Đang tải chi tiết lỗi...</div>
+    <div class="actions">
+      <button id="retry-btn" type="button">Thử khởi động lại</button>
+      <button id="logs-btn" type="button" class="secondary">Mở thư mục nhật ký</button>
+      <button id="copy-btn" type="button" class="secondary">Sao chép chi tiết lỗi</button>
+    </div>
+  </main>
+  <script src="./startup-error.js"></script>
+</body>
+</html>

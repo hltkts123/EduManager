@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduManager v2.0 - Quản lý trung tâm gia sư</title>
+    <script src="/theme-init.js"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+    <div id="root">
+      <main
+        id="boot-status"
+        aria-live="polite"
+        style="display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:#f8fafc;color:#0f172a;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
+      >
+        <section style="width:min(100%,420px);border:1px solid #dbe3ef;border-radius:16px;background:#fff;padding:24px;text-align:center;box-shadow:0 12px 30px rgba(15,23,42,.08)">
+          <div style="margin:0 auto 12px;width:36px;height:36px;border:3px solid #bfdbfe;border-top-color:#2563eb;border-radius:999px;animation:edu-manager-spin .8s linear infinite" aria-hidden="true"></div>
+          <strong style="display:block;font-size:18px">Đang tải EduManager…</strong>
+          <p
+            id="boot-message"
+            data-error-message="Gặp sự cố khi khởi chạy. Hãy bấm nút dưới đây để làm mới."
+            data-timeout-message="Giao diện chưa tải xong. Hãy tải lại trang hoặc kiểm tra máy chủ."
+            style="margin:8px 0 0;color:#64748b;font-size:14px"
+          >Đang khởi động giao diện.</p>
+          <button id="boot-reload" type="button" style="display:none;margin:16px auto 0;border:0;border-radius:10px;background:#2563eb;padding:10px 16px;color:#fff;font:600 14px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer">Tải lại giao diện</button>
+        </section>
+      </main>
+    </div>
+    <style>
+      @keyframes edu-manager-spin { to { transform: rotate(360deg); } }
+    </style>
+    <script src="/boot.js" defer></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

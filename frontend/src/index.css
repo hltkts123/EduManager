@@ -1,0 +1,612 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 3.75rem;
+  --text-6xl: 4.5rem;
+  --text-7xl: 6rem;
+  --text-8xl: 8rem;
+  --text-9xl: 10rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border, #e2e8f0);
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+    /* Graphite semantic tokens: surfaces carry hierarchy, accents carry intent. */
+    --theme-canvas: #14181d;
+    --theme-surface: #1c2229;
+    --theme-surface-raised: #242c34;
+    --theme-surface-high: #2b3540;
+    --theme-surface-hover: #303a44;
+    --theme-border: #3d4a56;
+    --theme-border-strong: #60717e;
+    --theme-text: #f1f5f9;
+    --theme-text-muted: #a8b3be;
+    --theme-text-subtle: #7d8b96;
+    --theme-primary: #7eb8ff;
+    --theme-primary-hover: #9ec5ff;
+    --theme-primary-container: #2c4d72;
+    --theme-success: #6ee7b7;
+    --theme-success-container: #0b3b32;
+    --theme-warning: #fcd34d;
+    --theme-warning-container: #4a3410;
+    --theme-danger: #fda4af;
+    --theme-danger-container: #521b2b;
+
+    /* Tailwind-compatible Graphite palette. */
+    --border: var(--theme-border);
+    --color-slate-950: var(--theme-canvas);
+    --color-slate-900: var(--theme-surface);
+    --color-slate-800: var(--theme-surface-raised);
+    --color-slate-700: var(--theme-surface-high);
+    --color-slate-600: #52606e;
+    --color-slate-500: #7d8b96;
+    --color-slate-400: #a8b3be;
+    --color-slate-300: #cbd4db;
+    --color-slate-200: #e1e7eb;
+    --color-slate-100: #f1f5f9;
+    --color-slate-50: #f8fafc;
+    /* Graphite accent scale: blue is reserved for active controls and links. */
+    --color-blue-950: #1b2f4a;
+    --color-blue-900: #23456f;
+    --color-blue-800: #28588f;
+    --color-blue-700: #3a78c2;
+    --color-blue-600: #4a8fe8;
+    --color-blue-500: #7eb8ff;
+    --color-blue-400: #9ec5ff;
+    --color-blue-300: #c3ddff;
+    --color-blue-200: #c3ddff;
+    --color-blue-100: #e3efff;
+    --color-indigo-950: #1b2f4a;
+    --color-indigo-900: #23456f;
+    --color-indigo-800: #28588f;
+    --color-indigo-700: #3a78c2;
+    --color-indigo-600: #4a8fe8;
+    --color-indigo-500: #7eb8ff;
+    --color-indigo-400: #9ec5ff;
+    --color-indigo-300: #c3ddff;
+    --color-indigo-200: #c3ddff;
+    --color-indigo-100: #e3efff;
+    --color-emerald-950: #022c22;
+    --color-emerald-900: #064e3b;
+    --color-emerald-800: #065f46;
+    --color-emerald-700: #047857;
+    --color-emerald-600: #059669;
+    --color-emerald-500: #10b981;
+    --color-emerald-400: #34d399;
+    --color-emerald-300: #6ee7b7;
+    --color-emerald-200: #a7f3d0;
+    --color-amber-950: #451a03;
+    --color-amber-900: #78350f;
+    --color-amber-800: #92400e;
+    --color-amber-700: #b45309;
+    --color-amber-600: #d97706;
+    --color-amber-500: #f59e0b;
+    --color-amber-400: #fbbf24;
+    --color-amber-300: #fcd34d;
+    --color-amber-200: #fde68a;
+    --color-amber-100: #fef3c7;
+    --color-rose-950: #4c0519;
+    --color-rose-900: #881337;
+    --color-rose-800: #9f1239;
+    --color-rose-700: #be123c;
+    --color-rose-600: #e11d48;
+    --color-rose-500: #f43f5e;
+    --color-rose-400: #fb7185;
+    --color-rose-300: #fda4af;
+    --color-rose-200: #fecdd3;
+    --color-red-500: #ef4444;
+    --color-red-400: #f87171;
+    --color-red-300: #fca5a5;
+    --color-red-950: #450a0a;
+    --color-purple-950: #302238;
+    --color-purple-800: #704c86;
+    --color-purple-300: #d1b9df;
+    --color-violet-400: #b49aca;
+    --color-cyan-950: #083344;
+    --color-cyan-800: #155e75;
+    --color-cyan-300: #67e8f9;
+  }
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-size: 1.0625rem;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  html.dark body {
+    background-color: var(--color-slate-950);
+    color: var(--color-slate-100);
+  }
+
+html.dark #root {
+  min-height: 100vh;
+  background-color: var(--color-slate-950);
+}
+}
+
+/* Custom scrollbar for modern Notion/Airtable look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-slate-600);
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-indigo-500);
+}
+html.dark ::-webkit-scrollbar-track {
+  background: var(--color-slate-900);
+}
+
+html.dark ::selection {
+  background: var(--color-indigo-700);
+  color: var(--color-slate-50);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: var(--color-slate-500);
+}
+
+/* Controls use a stronger boundary than decorative dividers. This keeps
+   inputs and selectors discoverable in dark mode without outlining every
+   surface in the application. */
+html.dark :where(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  border-color: var(--theme-border-strong);
+  color: var(--theme-text);
+  background-color: var(--theme-surface);
+}
+
+html.dark :where(input:not([type='checkbox']):not([type='radio']), select, textarea):focus {
+  border-color: var(--theme-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.dark option {
+  background: var(--color-slate-800);
+  color: var(--color-slate-100);
+}
+
+html.dark :where(button, [role="button"], input, select, textarea):focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgb(126 184 255 / 24%);
+}
+
+html.dark .shadow-xs {
+  box-shadow: 0 1px 2px rgb(2 6 23 / 42%), 0 0 0 1px rgb(126 184 255 / 8%);
+}
+
+/*
+ * Graphite compatibility layer.
+ *
+ * Some older screens still carry the original navy palette as arbitrary
+ * Tailwind values. Keep the palette decision in one place so those screens
+ * inherit the same neutral graphite surfaces, borders and text contrast.
+ * Status colours (emerald/amber/rose) are intentionally left untouched.
+ */
+@layer utilities {
+  html.dark [class*="dark:bg-[#141a28]"] { background-color: var(--theme-surface) !important; }
+  html.dark [class*="dark:bg-[#151e34]"] { background-color: var(--theme-surface) !important; }
+  html.dark [class*="dark:bg-[#1c2944]"] { background-color: var(--theme-surface-raised) !important; }
+  html.dark [class*="dark:bg-[#202a3d]"] { background-color: var(--theme-surface-raised) !important; }
+  html.dark [class*="dark:bg-[#0d1322]"] { background-color: var(--theme-canvas) !important; }
+  html.dark [class*="dark:bg-[#10182b]"] { background-color: var(--theme-surface) !important; }
+  html.dark [class*="dark:bg-[#1b2740]"] { background-color: var(--theme-surface-raised) !important; }
+  html.dark [class*="dark:bg-[#2a3550]"],
+  html.dark [class*="dark:bg-[#26395d]"],
+  html.dark [class*="dark:bg-[#2b3b5c]"],
+  html.dark [class*="dark:hover:bg-[#2a3550]"],
+  html.dark [class*="dark:hover:bg-[#26395d]"] { background-color: var(--theme-surface-hover) !important; }
+  html.dark [class*="dark:bg-[#1d3263]"],
+  html.dark [class*="dark:bg-[#314f9b]"],
+  html.dark [class*="dark:bg-[#38518a]"] { background-color: var(--theme-primary-container) !important; }
+
+  html.dark [class*="dark:border-[#30415f]"],
+  html.dark [class*="dark:border-[#34415e]"],
+  html.dark [class*="dark:border-[#3b4f72]"],
+  html.dark [class*="dark:border-[#405070]"] { border-color: var(--theme-border) !important; }
+  html.dark [class*="dark:border-[#38518a]"] { border-color: var(--color-blue-600) !important; }
+
+  html.dark [class*="dark:text-[#f4f7ff]"],
+  html.dark [class*="dark:text-[#eef4ff]"],
+  html.dark [class*="dark:text-indigo-50"] { color: var(--theme-text) !important; }
+  html.dark [class*="dark:text-[#dbe5f5]"],
+  html.dark [class*="dark:text-[#d8e0ef]"],
+  html.dark [class*="dark:text-[#c1d0e8]"] { color: #cbd4db !important; }
+  html.dark [class*="dark:text-[#aab8d0]"],
+  html.dark [class*="dark:text-[#9fb0cc]"],
+  html.dark [class*="dark:text-[#8296b7]"],
+  html.dark [class*="dark:text-[#8190ad]"],
+  html.dark [class*="dark:text-[#70809f]"] { color: var(--theme-text-muted) !important; }
+}
+
+@layer components {
+  /* Timetable cards retain their subject identity in dark mode. The surface is
+     darkened, but the subject accent remains visible instead of collapsing all
+     lessons into the same graphite block. */
+  .timetable-lesson-card {
+    background-color: color-mix(in srgb, var(--lesson-accent) 18%, #ffffff) !important;
+  }
+
+  html.dark .timetable-lesson-card {
+    background-color: color-mix(in srgb, var(--lesson-accent) 34%, var(--theme-surface-raised)) !important;
+  }
+
+  /* Keep row selection controls quiet until the row needs them. A selected
+     checkbox remains visible so the current selection is always clear. */
+  .row-selection-checkbox {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  tr:hover .row-selection-checkbox,
+  tr:focus-within .row-selection-checkbox,
+  .row-selection-checkbox:checked,
+  .row-selection-checkbox:indeterminate {
+    opacity: 1;
+  }
+  .select-all-checkbox {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  thead:hover .select-all-checkbox,
+  thead:focus-within .select-all-checkbox,
+  .select-all-checkbox:checked,
+  .select-all-checkbox:indeterminate {
+    opacity: 1;
+  }
+}
+
+/* Fine-grained legacy pixel sizes & modal scroll containment without !important overrides. */
+@layer utilities {
+  .text-\[9px\] { font-size: 10px; }
+  .text-\[10px\] { font-size: 11px; }
+  .text-\[11px\] { font-size: 12px; }
+  .text-\[12px\] { font-size: 13px; }
+}
+
+.modal-backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.modal-dialog-panel {
+  overscroll-behavior: contain;
+}
+
+/* Outlook has a few legacy light-only utility classes. Keep this page on the
+   same layered Graphite surfaces as the rest of the dark application. */
+html.dark .outlook-page {
+  --outlook-surface: var(--theme-surface);
+  --outlook-surface-raised: var(--theme-surface-raised);
+  --outlook-surface-muted: var(--theme-surface-high);
+  --outlook-border: var(--theme-border);
+  --outlook-border-strong: var(--theme-border-strong);
+  --outlook-text: var(--theme-text);
+  --outlook-text-muted: var(--theme-text-muted);
+  --outlook-indigo-soft: #203b58;
+  --outlook-indigo-border: var(--theme-primary);
+}
+
+html.dark .outlook-page .bg-white { background-color: var(--outlook-surface) !important; }
+html.dark .outlook-page .bg-gray-50 { background-color: var(--outlook-surface-raised); }
+html.dark .outlook-page .bg-gray-100 { background-color: var(--outlook-surface-muted); }
+html.dark .outlook-page .bg-blue-50 { background-color: var(--outlook-indigo-soft); }
+html.dark .outlook-page .bg-blue-100 { background-color: #304b69; }
+html.dark .outlook-page .bg-emerald-50 { background-color: #073b32; }
+html.dark .outlook-page .bg-emerald-100 { background-color: #0b5547; }
+html.dark .outlook-page .bg-purple-50 { background-color: #30205c; }
+html.dark .outlook-page .bg-rose-50 { background-color: #4a172d; }
+html.dark .outlook-page .bg-rose-100 { background-color: #641b3b; }
+html.dark .outlook-page .bg-amber-50 { background-color: #423313; }
+html.dark .outlook-page .bg-amber-100 { background-color: #5a4517; }
+html.dark .outlook-page .bg-red-50 { background-color: #4a172d; }
+
+html.dark .outlook-page .border-gray-200 { border-color: var(--outlook-border); }
+html.dark .outlook-page .border-gray-300 { border-color: var(--outlook-border-strong); }
+html.dark .outlook-page .border-blue-100,
+html.dark .outlook-page .border-blue-200 { border-color: #4a8fe8; }
+html.dark .outlook-page .border-emerald-100,
+html.dark .outlook-page .border-emerald-200 { border-color: #16806d; }
+html.dark .outlook-page .border-purple-100,
+html.dark .outlook-page .border-purple-200 { border-color: #7251b8; }
+html.dark .outlook-page .border-rose-200,
+html.dark .outlook-page .border-red-200 { border-color: #b83d68; }
+html.dark .outlook-page .border-amber-200 { border-color: #a17a27; }
+
+html.dark .outlook-page .text-gray-900,
+html.dark .outlook-page .text-gray-800 { color: var(--outlook-text); }
+html.dark .outlook-page .text-gray-700,
+html.dark .outlook-page .text-gray-600,
+html.dark .outlook-page .text-gray-500 { color: var(--outlook-text-muted); }
+html.dark .outlook-page .text-gray-400 { color: #71809c; }
+html.dark .outlook-page .text-blue-900,
+html.dark .outlook-page .text-blue-800,
+html.dark .outlook-page .text-blue-700,
+html.dark .outlook-page .text-blue-600,
+html.dark .outlook-page .text-blue-500 { color: #9ec5ff; }
+html.dark .outlook-page .text-emerald-900,
+html.dark .outlook-page .text-emerald-800,
+html.dark .outlook-page .text-emerald-700,
+html.dark .outlook-page .text-emerald-600 { color: #6ee7c7; }
+html.dark .outlook-page .text-purple-900,
+html.dark .outlook-page .text-purple-800,
+html.dark .outlook-page .text-purple-700 { color: #c4b5fd; }
+html.dark .outlook-page .text-rose-900,
+html.dark .outlook-page .text-rose-800,
+html.dark .outlook-page .text-rose-700,
+html.dark .outlook-page .text-rose-600,
+html.dark .outlook-page .text-red-800,
+html.dark .outlook-page .text-red-600 { color: #fda4af; }
+html.dark .outlook-page .text-amber-800,
+html.dark .outlook-page .text-amber-700,
+html.dark .outlook-page .text-amber-600 { color: #f6d890; }
+
+html.dark .outlook-page code {
+  background-color: #5a4517;
+  color: #ffe7a3;
+}
+html.dark .outlook-page input:not([type='checkbox']):not([type='radio']),
+html.dark .outlook-page select {
+  background-color: var(--outlook-surface-raised);
+  border-color: var(--outlook-border-strong);
+  color: var(--outlook-text);
+}
+html.dark .outlook-page input::placeholder { color: #71809c; }
+html.dark .outlook-page [class~='hover:bg-gray-50']:hover { background-color: var(--outlook-surface-muted); }
+html.dark .outlook-page [class~='hover:border-gray-300']:hover { border-color: #6476a0; }
+html.dark .outlook-page .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--outlook-border); }
+html.dark .outlook-page table { color: var(--outlook-text-muted); }
+
+/* Normalize legacy arbitrary dark-mode utilities to the Graphite tokens. The
+   application has several older feature screens that still use literal dark
+   colors; these selectors keep those screens visually consistent without
+   changing their light theme or component behavior. */
+html.dark [class~="dark:bg-[#0d1322]"] { background-color: var(--theme-canvas) !important; }
+html.dark [class~="dark:bg-[#141a28]"],
+html.dark [class~="dark:bg-[#151e34]"] { background-color: var(--theme-surface) !important; }
+html.dark [class~="dark:bg-[#202a3d]"],
+html.dark [class~="dark:bg-[#1c2944]"] { background-color: var(--theme-surface-raised) !important; }
+html.dark [class~="dark:bg-[#2c3850]"],
+html.dark [class~="dark:bg-[#2b3b5c]"] { background-color: var(--theme-surface-high) !important; }
+html.dark [class~="dark:bg-[#1d3263]"] { background-color: var(--theme-primary-container) !important; }
+html.dark [class~="dark:bg-[#263f73]"] { background-color: #355d87 !important; }
+html.dark [class~="dark:bg-[#10182b]"] { background-color: var(--theme-surface) !important; }
+
+html.dark [class~="dark:border-[#34415e]"],
+html.dark [class~="dark:border-[#30415f]"],
+html.dark [class~="dark:border-[#151e34]"] { border-color: var(--theme-border) !important; }
+html.dark [class~="dark:border-[#405070]"],
+html.dark [class~="dark:border-[#38518a]"],
+html.dark [class~="dark:border-[#3b4f72]"] { border-color: var(--theme-border-strong) !important; }
+
+html.dark [class~="dark:text-[#5e6d8b]"],
+html.dark [class~="dark:text-[#6f7e9d]"],
+html.dark [class~="dark:text-[#70809f]"],
+html.dark [class~="dark:text-[#7186a6]"],
+html.dark [class~="dark:text-[#8190ad]"],
+html.dark [class~="dark:text-[#8296b7]"] { color: var(--theme-text-subtle) !important; }
+html.dark [class~="dark:text-[#8fa9ff]"],
+html.dark [class~="dark:text-[#a9bcff]"] { color: var(--theme-primary-hover) !important; }
+html.dark [class~="dark:text-[#9fb0cc]"],
+html.dark [class~="dark:text-[#aab8d0]"] { color: var(--theme-text-muted) !important; }
+html.dark [class~="dark:text-[#c0cbe0]"],
+html.dark [class~="dark:text-[#c1d0e8]"] { color: #cbd4db !important; }
+html.dark [class~="dark:text-[#d8e0ef]"],
+html.dark [class~="dark:text-[#dbe5f5]"] { color: #e1e7eb !important; }
+html.dark [class~="dark:text-[#eef4ff]"],
+html.dark [class~="dark:text-[#f4f7ff]"] { color: var(--theme-text) !important; }
+
+html.dark [class~="dark:hover:bg-[#2a3550]"]:hover,
+html.dark [class~="dark:hover:bg-[#26395d]"]:hover,
+html.dark [class~="dark:hover:bg-[#2b3b5c]"]:hover { background-color: var(--theme-surface-hover) !important; }
+html.dark [class~="dark:hover:bg-[#34415e]"]:hover { background-color: var(--theme-border) !important; }
+html.dark [class~="dark:hover:bg-[#284584]"]:hover { background-color: #37516e !important; }
+html.dark [class~="dark:hover:bg-[#314f9b]"]:hover { background-color: var(--color-blue-600) !important; }
+html.dark [class~="dark:hover:border-[#66779b]"]:hover,
+html.dark [class~="dark:hover:border-[#6a82ad]"]:hover { border-color: var(--theme-border-strong) !important; }
+
+/* Keep the shell and modal surfaces opaque in dark mode so no light panels
+   leak through while a page is loading or a dialog is open. */
+html.dark [class~="dark:bg-white"] { background-color: var(--theme-surface) !important; }
+
+/*
+ * Text utilities need their own dark-mode mapping. The Graphite palette also
+ * uses slate tokens for surfaces, so leaving an unqualified text-slate-900 or
+ * text-black utility untouched makes important content render nearly black on
+ * a dark surface. Selectors intentionally skip elements that already provide
+ * an explicit dark:text-* utility, preserving local component decisions.
+ */
+@layer utilities {
+  html.dark [class~="text-black"]:not([class*="dark:text-"]) { color: var(--theme-text) !important; }
+  html.dark [class~="text-slate-950"]:not([class*="dark:text-"]),
+  html.dark [class~="text-slate-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-slate-800"]:not([class*="dark:text-"]),
+  html.dark [class~="text-gray-950"]:not([class*="dark:text-"]),
+  html.dark [class~="text-gray-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-gray-800"]:not([class*="dark:text-"]) { color: var(--theme-text) !important; }
+
+  html.dark [class~="text-slate-700"]:not([class*="dark:text-"]),
+  html.dark [class~="text-slate-600"]:not([class*="dark:text-"]),
+  html.dark [class~="text-slate-500"]:not([class*="dark:text-"]),
+  html.dark [class~="text-slate-400"]:not([class*="dark:text-"]),
+  html.dark [class~="text-gray-700"]:not([class*="dark:text-"]),
+  html.dark [class~="text-gray-600"]:not([class*="dark:text-"]),
+  html.dark [class~="text-gray-500"]:not([class*="dark:text-"]),
+  html.dark [class~="text-gray-400"]:not([class*="dark:text-"]) { color: var(--theme-text-muted) !important; }
+
+  html.dark [class~="text-blue-950"]:not([class*="dark:text-"]),
+  html.dark [class~="text-blue-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-blue-800"]:not([class*="dark:text-"]),
+  html.dark [class~="text-blue-700"]:not([class*="dark:text-"]),
+  html.dark [class~="text-blue-600"]:not([class*="dark:text-"]),
+  html.dark [class~="text-indigo-950"]:not([class*="dark:text-"]),
+  html.dark [class~="text-indigo-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-indigo-800"]:not([class*="dark:text-"]),
+  html.dark [class~="text-indigo-700"]:not([class*="dark:text-"]),
+  html.dark [class~="text-indigo-600"]:not([class*="dark:text-"]) { color: var(--theme-primary) !important; }
+
+  html.dark [class~="text-emerald-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-emerald-800"]:not([class*="dark:text-"]),
+  html.dark [class~="text-emerald-700"]:not([class*="dark:text-"]),
+  html.dark [class~="text-emerald-600"]:not([class*="dark:text-"]) { color: var(--theme-success) !important; }
+
+  html.dark [class~="text-amber-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-amber-800"]:not([class*="dark:text-"]),
+  html.dark [class~="text-amber-700"]:not([class*="dark:text-"]),
+  html.dark [class~="text-amber-600"]:not([class*="dark:text-"]) { color: var(--theme-warning) !important; }
+
+  html.dark [class~="text-rose-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-rose-800"]:not([class*="dark:text-"]),
+  html.dark [class~="text-rose-700"]:not([class*="dark:text-"]),
+  html.dark [class~="text-rose-600"]:not([class*="dark:text-"]),
+  html.dark [class~="text-red-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-red-800"]:not([class*="dark:text-"]),
+  html.dark [class~="text-red-700"]:not([class*="dark:text-"]),
+  html.dark [class~="text-red-600"]:not([class*="dark:text-"]) { color: var(--theme-danger) !important; }
+
+  /* Light-only surfaces should not remain white when a screen is dark. */
+  html.dark [class~="bg-white"]:not([class*="dark:bg-"]) { background-color: var(--theme-surface) !important; }
+  html.dark [class~="bg-slate-50"]:not([class*="dark:bg-"]),
+  html.dark [class~="bg-gray-50"]:not([class*="dark:bg-"]) { background-color: var(--theme-surface-raised) !important; }
+  html.dark [class~="bg-slate-100"]:not([class*="dark:bg-"]),
+  html.dark [class~="bg-gray-100"]:not([class*="dark:bg-"]) { background-color: var(--theme-surface-high) !important; }
+
+  /* Legacy semantic badges without an explicit dark variant should still use
+     the Graphite status containers instead of retaining pale light-mode fills. */
+  html.dark [class~="bg-blue-50"]:not([class*="dark:bg-"]) { background-color: var(--theme-primary-container) !important; }
+  html.dark [class~="bg-blue-100"]:not([class*="dark:bg-"]) { background-color: #1f4268 !important; }
+  html.dark [class~="bg-emerald-50"]:not([class*="dark:bg-"]) { background-color: var(--theme-success-container) !important; }
+  html.dark [class~="bg-emerald-100"]:not([class*="dark:bg-"]) { background-color: #064e3b !important; }
+  html.dark [class~="bg-amber-50"]:not([class*="dark:bg-"]) { background-color: var(--theme-warning-container) !important; }
+  html.dark [class~="bg-amber-100"]:not([class*="dark:bg-"]) { background-color: #5a3b0a !important; }
+  html.dark [class~="bg-rose-50"]:not([class*="dark:bg-"]),
+  html.dark [class~="bg-red-50"]:not([class*="dark:bg-"]) { background-color: var(--theme-danger-container) !important; }
+  html.dark [class~="bg-rose-100"]:not([class*="dark:bg-"]),
+  html.dark [class~="bg-red-100"]:not([class*="dark:bg-"]) { background-color: #641b3b !important; }
+
+  /* Unqualified dividers need to remain visible without becoming bright. */
+  html.dark [class~="border-slate-100"]:not([class*="dark:border-"]),
+  html.dark [class~="border-slate-200"]:not([class*="dark:border-"]),
+  html.dark [class~="border-gray-100"]:not([class*="dark:border-"]),
+  html.dark [class~="border-gray-200"]:not([class*="dark:border-"]) { border-color: var(--theme-border) !important; }
+}
+
+/* Shared table header palette. Individual screens may still control layout,
+   but headers use one surface, text and divider colour across the application. */
+@layer utilities {
+  table thead,
+  table thead tr,
+  table thead th {
+    background-color: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+    color: #475569 !important;
+  }
+
+  table thead th:hover {
+    background-color: #cbd5e1 !important;
+  }
+
+  html.dark table thead,
+  html.dark table thead tr,
+  html.dark table thead th {
+    background-color: var(--theme-surface-raised) !important;
+    border-color: var(--theme-border) !important;
+    color: var(--theme-text-muted) !important;
+  }
+
+  html.dark table thead th:hover {
+    background-color: var(--theme-surface-high) !important;
+  }
+}
+
+/* Print stylesheet: reset dark mode to high-contrast paper output and isolate receipts */
+@media print {
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html.dark * {
+    color-scheme: light !important;
+    box-shadow: none !important;
+  }
+
+  aside,
+  nav,
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* When a receipt modal is open, hide everything except the receipt content */
+  body:has(.receipt-print-area) #root > * {
+    visibility: hidden !important;
+  }
+
+  body:has(.receipt-print-area) .receipt-print-area,
+  body:has(.receipt-print-area) .receipt-print-area * {
+    visibility: visible !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  body:has(.receipt-print-area) .receipt-print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 16mm !important;
+    z-index: 99999 !important;
+  }
+}
