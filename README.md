@@ -2,6 +2,16 @@
 
 Phần mềm quản lý toàn diện dành cho trung tâm dạy thêm, gia sư và cơ sở giáo dục hiện đại phong cách Notion / Airtable / CRM.
 
+> English documentation: [README.en.md](README.en.md)
+
+## Ảnh chụp màn hình (dữ liệu demo)
+
+![Tổng quan EduManager với dữ liệu demo](docs/screenshots/dashboard.png)
+
+![Thời khóa biểu EduManager với dữ liệu demo](docs/screenshots/timetable.png)
+
+![Quản lý học phí EduManager với dữ liệu demo](docs/screenshots/tuition.png)
+
 ---
 
 ## 🌟 Tính Năng Nổi Bật
